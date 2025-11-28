@@ -13,6 +13,17 @@ OPENAI_MODEL=openai/gpt-4o-mini
 # Azure Speech Services (必需)
 AZURE_SPEECH_KEY=your_azure_speech_key_here
 AZURE_SPEECH_REGION=eastus
+
+# Realtime 语音（任选其一配置）
+# 方案 A：OpenAI Realtime
+OPENAI_REALTIME_KEY=sk-proj-xxx
+OPENAI_REALTIME_MODEL=gpt-4o-realtime-preview
+
+# 方案 B：Azure OpenAI Realtime（推荐在国内环境）
+AZURE_OPENAI_REALTIME_ENDPOINT=https://your-resource.openai.azure.com
+AZURE_OPENAI_REALTIME_KEY=your_azure_openai_key
+AZURE_OPENAI_REALTIME_DEPLOYMENT=gpt-4o-realtime
+AZURE_OPENAI_REALTIME_API_VERSION=2024-10-21-preview
 ```
 
 ## 获取 Azure Speech 密钥
@@ -28,7 +39,10 @@ npm install
 npm run dev
 ```
 
-访问 `http://localhost:3000`
+访问：
+
+- `http://localhost:3000/` → Azure STT + OpenAI LLM + Azure TTS
+- `http://localhost:3000/realtime` → WebRTC Realtime 语音（自动选择 OpenAI / Azure OpenAI）
 
 ## 使用说明
 

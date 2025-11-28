@@ -2,7 +2,7 @@ import OpenAI from 'openai';
 
 // 创建 OpenAI 客户端，使用 OpenRouter 作为代理
 const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+  apiKey: process.env.OPEN_ROUTER_API_KEY,
   baseURL: process.env.OPENAI_API_BASE || 'https://openrouter.ai/api/v1',
   defaultHeaders: {
     'HTTP-Referer': 'http://localhost:3000', // 可选，用于 OpenRouter 统计
